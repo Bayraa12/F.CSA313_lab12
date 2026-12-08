@@ -173,4 +173,14 @@ class GumballMachineTest {
         assertEquals(2, machine.getGumballs());
         assertEquals(0, machine.getDispensed());
     }
+
+    @Test
+    void lastGumballClearsCoinWhenMachineBecomesSoldOut() {
+        GumballMachine machine = new GumballMachine(1);
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.turnCrank());
+
+        assertEquals(SOLD_OUT, machine.getState());
+        assertFalse(machine.hasCoin(), "I3: SOLD_OUT must not retain a coin");
+    }
 }
