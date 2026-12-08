@@ -29,3 +29,27 @@ Draw.io дээр зурсан хувилбар
 ![Бохь зарагч машины FSM](docs/fsm.png)
 
 `refill(n)`-д `n <= 0` өгвөл бүх төлөвт `false` буцааж, төлөв болон бохины үлдэгдлийг хэвээр үлдээнэ.
+
+## Хэсэг B — Шилжилтийн 100% хамралттай тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+| --- | --- | --- | --- | --- | --- |
+| 1 | — | `new GumballMachine(n)` | `n > 0` | `IDLE` | `startsIdleWithStock` |
+| 2 | — | `new GumballMachine(n)` | `n == 0` | `SOLD_OUT` | `startsSoldOutWithoutStock` |
+| 3 | `IDLE` | `insertCoin` | — | `READY` | `insertCoinMovesIdleToReady` |
+| 4 | `IDLE` | `ejectCoin` | — | `IDLE` | `ejectCoinKeepsMachineIdle` |
+| 5 | `IDLE` | `turnCrank` | — | `IDLE` | `turnCrankKeepsMachineIdle` |
+| 6 | `IDLE` | `refill(2)` | `n > 0` | `IDLE` | `refillKeepsMachineIdle` |
+| 7 | `READY` | `insertCoin` | — | `READY` | `secondCoinKeepsMachineReady` |
+| 8 | `READY` | `ejectCoin` | — | `IDLE` | `ejectCoinMovesReadyToIdle` |
+| 9 | `READY` | `turnCrank` | `gumballs > 1` | `IDLE` | `turnCrankMovesReadyToIdleWithStock` |
+| 10 | `READY` | `turnCrank` | `gumballs == 1` | `SOLD_OUT` | `turnCrankMovesReadyToSoldOutAfterLastGumball` |
+| 11 | `READY` | `refill(2)` | `n > 0` | `READY` | `refillKeepsMachineReady` |
+| 12 | `SOLD_OUT` | `insertCoin` | — | `SOLD_OUT` | `insertCoinKeepsMachineSoldOut` |
+| 13 | `SOLD_OUT` | `ejectCoin` | — | `SOLD_OUT` | `ejectCoinKeepsMachineSoldOut` |
+| 14 | `SOLD_OUT` | `turnCrank` | — | `SOLD_OUT` | `turnCrankKeepsMachineSoldOut` |
+| 15 | `SOLD_OUT` | `refill(2)` | `n > 0` | `IDLE` | `refillMovesSoldOutToIdle` |
+
+[`mvn clean test`-ийн гаралт](results/mvn-test-B.txt) дээр `Tests run: 15, Failures: 0, Errors: 0, Skipped: 0` гэж гарсан.
+
+Тест бүр дээр хүснэгтийн нэг шилжилтийг ажиллуулж, очих төлөв, буцаах утга, бохины үлдэгдэл болон олгосон тоог шалгасан. Ингэснээр хүснэгтийн 13 шилжилт, 2 эхлэл бүгд хамрагдсан. Олон үйлдлийг өөр өөр дарааллаар хийхэд `hasCoin` зэрэг талбарын инвариант үргэлж биелэх эсэхийг энэ багцаар дүгнэх боломжгүй.
